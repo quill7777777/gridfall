@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gridfall · 电网崩溃</title><link rel="stylesheet" href="./style.css"><link rel="icon" href="data:,"></head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 40 42"><path fill="currentColor" d="M5 8 18 1 14 9 9 12 9 27 15 31 13 37 3 31 3 10ZM25 5 37 12 37 31 19 41 23 32 31 27 31 15 23 11Z"/><path fill="currentColor" d="M25 0 10 23H18L14 41 30 17H22Z"/></svg><b>GRIDFALL</b><span>电网崩溃</span></div>
+  <div class="tools"><label class="select"><i data-icon="layers"></i><select id="scene" aria-label="切换预设"></select></label>
+  <button id="share" title="复制复现链接"><i data-icon="share"></i><span>分享</span></button><button id="shot" title="导出 PNG"><i data-icon="camera"></i><span>截图</span></button></div>
+</header>
+<main>
+<section class="left">
+<div class="hud">
+  <div><label><i data-icon="blocks"></i>停电街区</label><b id="count">0</b><small> / 20</small></div>
+  <div><label><i data-icon="users"></i>停电人口 <em>估算</em></label><b id="people">0.0</b><small> %</small></div>
+  <div><label><i data-icon="bolt"></i>保护跳闸</label><b id="trips">0</b><small> 条</small></div>
+  <div><label><i data-icon="steps"></i>级联步数</label><b id="round">0</b><small> 步</small></div>
+  <div><label><i data-icon="pulse"></i>系统频率 <em>示意</em></label><b id="hz">50.00</b><small> Hz</small></div>
+</div>
+<div id="map">
+ <canvas id="base"></canvas><canvas id="net" aria-label="交互电网，点选线路或街区"></canvas>
+ <div class="maphead"><strong id="status">运行稳定</strong><span id="seed"></span></div>
+ <div class="zoom"><button id="layer" title="切换电网图层"><i data-icon="layers"></i></button><button id="plus" title="放大">+</button><button id="minus" title="缩小">−</button><button id="reset" title="复位视角"><i data-icon="fit"></i></button></div>
+ <div id="tip" hidden></div>
+ <div class="legend"><span><b class="gen">ϟ</b>电厂</span><span><b class="node"></b>变电站</span><span><u></u>正常</span><span><u></u>高载</span><span><u></u>过载</span><span><u></u>断开</span></div>
+ <div id="result" hidden></div>
+</div>
+</section>
+<aside>
+ <section class="fault">
+  <h2><i data-icon="bolt"></i>故障模拟 <small id="kind"></small></h2>
+  <div id="modes"></div>
+  <div id="detail"></div>
+  <button id="go"></button>
+ </section>
+ <section class="config">
+  <h2><i data-icon="sliders"></i>电网参数 <button id="new" title="切换随机种子"><i data-icon="refresh"></i>新城市</button></h2>
+  <div id="ranges"></div>
+ </section>
+ <section class="events"><h2><i data-icon="list"></i>级联日志 <button id="copy"><i data-icon="copy"></i>复制</button></h2><div id="log" aria-live="polite"></div></section>
+</aside>
+</main>
+<div id="toast" role="status" hidden></div>
+<script src="./src/model.js"></script><script src="./src/city.js"></script><script src="./src/map.js"></script><script src="./src/app.js"></script>
+</body></html>
